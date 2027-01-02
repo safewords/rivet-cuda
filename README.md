@@ -18,6 +18,20 @@ It needs the NVIDIA driver at run time, and nothing at build time.
 in [rivet-nvenc](https://github.com/safewords/rivet-nvenc), and share only the
 card with this.
 
+## Committing
+
+Formatting, clippy (with its pedantic lints) and the tests are checked before
+a commit, so that what is pushed has passed them. Turn the hook on once in
+each clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+It runs the commands in [`.githooks/checks`](.githooks/checks) when a commit
+stages something they could judge, and refuses the commit at the first that
+fails.
+
 ## Licence
 
 See [LICENSE.md](LICENSE.md) and [NOTICE](NOTICE).
